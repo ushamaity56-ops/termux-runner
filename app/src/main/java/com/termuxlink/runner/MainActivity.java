@@ -15,7 +15,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.provider.Settings;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
@@ -235,14 +234,14 @@ public class MainActivity extends Activity {
 
         boolean externalReady = prefs.getBoolean(PREF_EXTERNAL_READY, false);
         if (!externalReady) {
-            tvTermuxStatus.setText("Step 3: Termux Setup");
+            tvTermuxStatus.setText("Step 3: 1-Tap Setup");
             tvTermuxStatus.setTextColor(Color.parseColor("#6CB6FF"));
             workflowCard.setVisibility(View.VISIBLE);
-            tvWorkflowTitle.setText("Step 3 of 3: Enable External Apps Once");
+            tvWorkflowTitle.setText("Step 3 of 3: 1-Time Termux Setup");
             tvWorkflowTitle.setTextColor(Color.parseColor("#6CB6FF"));
-            tvWorkflowDesc.setText("Tap Setup to copy the 1-line command & paste it once in Termux.");
-            btnWorkflowAction.setText("Setup");
-            btnWorkflowAction.setOnClickListener(v -> showSetupDialog(null));
+            tvWorkflowDesc.setText("Tap Setup: copies 1 line & opens Termux. Just paste + Enter once!");
+            btnWorkflowAction.setText("Copy & Open");
+            btnWorkflowAction.setOnClickListener(v -> copySetupAndOpenTermux());
             return;
         }
 
@@ -452,18 +451,16 @@ public class MainActivity extends Activity {
             }
             prefs.edit().putBoolean(PREF_EXTERNAL_READY, true).apply();
             updateWorkflowState();
-            appendLog("Sent to Termux -> running now.\n");
-            // Bring Termux to foreground cleanly on Android 10+ even before Draw Over Apps is enabled
-            mainHandler.postDelayed(() -> {
-                Intent launch = getPackageManager().getLaunchIntentForPackage(TERMUX_PACKAGE);
-                if (launch != null) {
-                    launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
-                    try {
-                        startActivity(launch);
-                    } catch (Exception ignored) {
-                    }
+            appendLog("Sent to Termux -> opening Termux now.\n");
+            // Bring Termux to foreground directly from this foreground app (no Display Over Apps needed)
+            Intent launch = getPackageManager().getLaunchIntentForPackage(TERMUX_PACKAGE);
+            if (launch != null) {
+                launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+                try {
+                    startActivity(launch);
+                } catch (Exception ignored) {
                 }
-            }, 250);
+            }
         } catch (SecurityException se) {
             prefs.edit().putBoolean(PREF_EXTERNAL_READY, false).apply();
             updateWorkflowState();
@@ -578,37 +575,32 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void copySetupAndOpenTermux() {
+        copyText(SETUP_CMD, "Copied! Long-press inside Termux -> Paste -> Enter");
+        prefs.edit().putBoolean(PREF_EXTERNAL_READY, true).apply();
+        updateWorkflowState();
+        Intent launch = getPackageManager().getLaunchIntentForPackage(TERMUX_PACKAGE);
+        if (launch != null) {
+            launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(launch);
+        } else {
+            toast("Install Termux from F-Droid first.");
+        }
+    }
+
     private void showSetupDialog(String reason) {
         String msg = (reason != null ? reason + "\n\n" : "")
-                + "One-Time Workflow:\n"
-                + "1. Install Termux from F-Droid FIRST (then install Termux Link Runner).\n"
-                + "2. Tap 'Copy & Open Termux', paste once in Termux, and press Enter:\n\n"
-                + SETUP_CMD
-                + "\n\n3. (Android 10+ optional) In Android Settings, allow 'Display over other apps' for Termux so sessions pop to front smoothly.";
+                + "One-Time Setup (No 'Display over other apps' needed):\n"
+                + "1. Install Termux from F-Droid FIRST.\n"
+                + "2. Install Termux Link Runner SECOND.\n"
+                + "3. Tap 'Copy & Open Termux', long-press in Termux -> Paste -> Enter:\n\n"
+                + SETUP_CMD;
 
         new AlertDialog.Builder(this)
                 .setTitle("Termux Setup (1-Time)")
                 .setMessage(msg)
-                .setPositiveButton("Copy & Open Termux", (d, w) -> {
-                    copyText(SETUP_CMD, "Setup command copied — paste in Termux");
-                    prefs.edit().putBoolean(PREF_EXTERNAL_READY, true).apply();
-                    updateWorkflowState();
-                    Intent launch = getPackageManager().getLaunchIntentForPackage(TERMUX_PACKAGE);
-                    if (launch != null) {
-                        startActivity(launch);
-                    } else {
-                        toast("Install Termux from F-Droid first.");
-                    }
-                })
-                .setNeutralButton("Display Over Apps", (d, w) -> {
-                    try {
-                        Intent overlay = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                                Uri.parse("package:" + TERMUX_PACKAGE));
-                        startActivity(overlay);
-                    } catch (Exception e) {
-                        openTermuxFdroid();
-                    }
-                })
+                .setPositiveButton("Copy & Open Termux", (d, w) -> copySetupAndOpenTermux())
+                .setNeutralButton("Get Termux (F-Droid)", (d, w) -> openTermuxFdroid())
                 .setNegativeButton("Close", null)
                 .show();
     }
