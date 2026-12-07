@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="description" content="Ultra-lightweight public Termux link loader and mobile web terminal." />
+  <title>Termux Web Loader</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" id="status-dot" title="Browser Shell Ready"></span>
+        <span class="brand-title">Termux Web</span>
+        <span class="mode-badge" id="mode-badge">LOCAL SHELL</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="btn-share" title="Copy shareable ?link= URL">Share</button>
+        <button type="button" class="icon-btn" id="btn-host" title="How to connect real Android Termux">Real Termux</button>
+      </div>
+    </header>
+
+    <!-- Link / Command Loader Bar -->
+    <section class="loader-bar" aria-label="Termux Link Loader">
+      <form id="loader-form" class="loader-form">
+        <input
+          id="link-input"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="Paste Termux link, GitHub/script URL, wss:// ttyd URL, or command..."
+          aria-label="Termux link or command"
+        />
+        <button type="button" class="icon-btn" id="btn-paste" title="Paste from clipboard">Paste</button>
+        <button type="submit" class="primary-btn" id="btn-load">Load</button>
+      </form>
+      <div class="quick-chips">
+        <button type="button" class="chip" data-sample="help">help</button>
+        <button type="button" class="chip" data-sample="ls -la">ls -la</button>
+        <button type="button" class="chip" data-sample="https://github.com/termux/termux-packages">Sample Repo</button>
+        <button type="button" class="chip" data-sample="clear">clear</button>
+      </div>
+    </section>
+
+    <!-- Detected Link Action Card (shown when a URL/script is loaded) -->
+    <section id="link-card" class="link-card hidden" aria-live="polite">
+      <div class="link-card-head">
+        <div>
+          <span class="link-type-tag" id="link-type-tag">URL</span>
+          <span class="link-target" id="link-target-text"></span>
+        </div>
+        <button type="button" class="close-btn" id="btn-close-card" aria-label="Close panel">&times;</button>
+      </div>
+      <pre class="command-preview" id="command-preview"></pre>
+      <div class="link-card-actions">
+        <button type="button" class="action-btn accent" id="btn-run-browser">Run in Web</button>
+        <button type="button" class="action-btn" id="btn-copy-cmd">Copy Command</button>
+        <a class="action-btn" id="btn-open-termux" href="#">Open Termux App</a>
+        <button type="button" class="action-btn hidden" id="btn-inspect-script">Inspect Script</button>
+      </div>
+      <pre class="script-preview hidden" id="script-preview"></pre>
+    </section>
+
+    <!-- Terminal Output Viewport -->
+    <main class="terminal-wrap" id="terminal-wrap">
+      <div class="terminal-output" id="terminal-output" role="log" aria-live="polite"></div>
+
+      <form id="prompt-form" class="prompt-line">
+        <span class="prompt-label" id="prompt-label">~ $</span>
+        <input
+          id="cmd-input"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          enterkeyhint="send"
+          placeholder="Type command..."
+          aria-label="Terminal command input"
+        />
+      </form>
+    </main>
+
+    <!-- Termux Mobile Extra Keys Row -->
+    <footer class="extra-keys" aria-label="Termux Extra Keys">
+      <button type="button" class="xkey" data-key="ESC">ESC</button>
+      <button type="button" class="xkey" data-key="/">/</button>
+      <button type="button" class="xkey" data-key="-">-</button>
+      <button type="button" class="xkey" data-key="HOME">HOME</button>
+      <button type="button" class="xkey" data-key="UP">&uarr;</button>
+      <button type="button" class="xkey" data-key="END">END</button>
+      <button type="button" class="xkey" data-key="PGUP">PGUP</button>
+      <button type="button" class="xkey" data-key="TAB">TAB</button>
+      <button type="button" class="xkey toggle" id="key-ctrl" data-key="CTRL">CTRL</button>
+      <button type="button" class="xkey toggle" id="key-alt" data-key="ALT">ALT</button>
+      <button type="button" class="xkey" data-key="LEFT">&larr;</button>
+      <button type="button" class="xkey" data-key="DOWN">&darr;</button>
+      <button type="button" class="xkey" data-key="RIGHT">&rarr;</button>
+      <button type="button" class="xkey" data-key="PGDN">PGDN</button>
+    </footer>
+  </div>
+
+  <!-- Modal: Connect Real Android Termux (ttyd) -->
+  <div id="host-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modal-title">Run Real Termux in Any Mobile Browser</h2>
+        <button type="button" class="close-btn" id="btn-close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>
+          Web browsers cannot directly execute native Android ELF binaries inside a static webpage.
+          You have two ways to use this loader:
+        </p>
+        <ol>
+          <li>
+            <strong>Built-in Browser Shell (Active Now):</strong> Runs lightweight POSIX commands, virtual filesystem, GitHub repo lookup, and CORS-enabled <code>curl</code> / basic shell scripts right on your phone with zero setup.
+          </li>
+          <li>
+            <strong>Connect Real Android Termux (<code>ttyd</code>):</strong> Share a live Termux session from an Android phone to any mobile browser (including iOS):
+            <pre class="modal-code">pkg update &amp;&amp; pkg install ttyd cloudflared
+ttyd -W bash</pre>
+            In another Termux session, expose it publicly over HTTPS/WSS:
+            <pre class="modal-code">cloudflared tunnel --url http://localhost:7681</pre>
+            Then paste the generated <code>https://...trycloudflare.com</code> or <code>wss://.../ws</code> URL into the loader above!
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
