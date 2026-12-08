@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Termux Link Runner — spacing / sizing tokens on a 4dp grid.
+  Touch targets use 48dp (Android accessibility minimum); smaller
+  visual controls keep a 48dp touch area via minHeight + padding.
+-->
+<resources>
+    <!-- Spacing scale -->
+    <dimen name="spacing_2">2dp</dimen>
+    <dimen name="spacing_4">4dp</dimen>
+    <dimen name="spacing_6">6dp</dimen>
+    <dimen name="spacing_8">8dp</dimen>
+    <dimen name="spacing_10">10dp</dimen>
+    <dimen name="spacing_12">12dp</dimen>
+    <dimen name="spacing_16">16dp</dimen>
+    <dimen name="spacing_24">24dp</dimen>
+
+    <!-- Corner radii -->
+    <dimen name="radius_control">10dp</dimen>
+    <dimen name="radius_card">12dp</dimen>
+    <dimen name="radius_pill">999dp</dimen>
+
+    <!-- Touch targets (48dp minimum) -->
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="control_height">48dp</dimen>
+    <dimen name="control_height_compact">40dp</dimen>
+
+    <!-- Screen / card padding -->
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="card_padding">12dp</dimen>
+    <dimen name="card_padding_compact">10dp</dimen>
+</resources>
