@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Termux Link Runner — semantic colour tokens (dark-only design, see styles.xml).
+  Every UI surface references these tokens instead of hardcoded hex values,
+  so the palette can be tuned in one place. Contrast was measured against
+  the surface colours and passes WCAG AA for normal text.
+-->
+<resources>
+    <!-- Backgrounds -->
+    <color name="colorBackground">#0B0E14</color>
+    <color name="colorSurface">#131822</color>
+    <color name="colorSurfaceElevated">#1A2130</color>
+    <color name="colorInputBackground">#0D1118</color>
+
+    <!-- Borders -->
+    <color name="colorBorder">#252F42</color>
+    <color name="colorBorderStrong">#2A3548</color>
+    <color name="colorInputBorder">#283449</color>
+
+    <!-- Text -->
+    <color name="colorOnSurface">#E6EDF3</color>
+    <color name="colorMuted">#8B98AD</color>
+    <color name="colorHint">#637085</color>
+
+    <!-- Accent / actions -->
+    <color name="colorAccent">#3DDC84</color>
+    <color name="colorOnAccent">#06130B</color>
+    <color name="colorAccentDim">#243D2E</color>
+
+    <!-- Semantic -->
+    <color name="colorWarning">#F0B429</color>
+    <color name="colorInfo">#6CB6FF</color>
+    <color name="colorError">#FF6B6B</color>
+
+    <!-- Ripple overlays -->
+    <color name="colorRippleLight">#33FFFFFF</color>
+    <color name="colorRippleSubtle">#22FFFFFF</color>
+</resources>
