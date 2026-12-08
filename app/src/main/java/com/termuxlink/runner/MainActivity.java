@@ -277,7 +277,9 @@ public class MainActivity extends Activity {
             workflowCard.setVisibility(View.VISIBLE);
             tvWorkflowTitle.setText(R.string.workflow_title_setup);
             tvWorkflowTitle.setTextColor(getColor(R.color.colorInfo));
-            tvWorkflowDesc.setText(R.string.workflow_desc_setup);
+            tvWorkflowDesc.setText(isXiaomi()
+                    ? R.string.workflow_desc_setup_miui
+                    : R.string.workflow_desc_setup);
             btnWorkflowAction.setText(R.string.workflow_action_setup);
             btnWorkflowAction.setOnClickListener(v -> copySetupAndOpenTermux());
             return;
@@ -657,8 +659,19 @@ public class MainActivity extends Activity {
         }
     }
 
+    // Redmi / POCO phones report manufacturer "Xiaomi". MIUI/HyperOS hides the
+    // "Display over other apps" permission under a different name, so these
+    // phones get Xiaomi-specific setup wording instead of the stock Android one.
+    private static boolean isXiaomi() {
+        return "Xiaomi".equalsIgnoreCase(Build.MANUFACTURER);
+    }
+
     private void showSetupDialog(String reason) {
-        String body = getString(R.string.setup_dialog_body, SETUP_CMD);
+        String body = getString(R.string.setup_dialog_body, SETUP_CMD)
+                + (isXiaomi()
+                        ? getString(R.string.setup_dialog_note_miui)
+                        : getString(R.string.setup_dialog_note_standard))
+                + getString(R.string.setup_dialog_fallback);
         String msg = reason != null
                 ? getString(R.string.setup_dialog_reason, reason, body)
                 : body;
