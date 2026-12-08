@@ -1,3 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Termux Link Runner</string>
+
+    <!-- Header -->
+    <string name="status_checking">Checking Termux…</string>
+    <string name="status_step1">Step 1: Install Termux</string>
+    <string name="status_step2">Step 2: Allow Permission</string>
+    <string name="status_step3">Step 3: 1-Tap Setup</string>
+    <string name="status_ready">Termux Ready</string>
+    <string name="desc_status_pill">Termux status. Tap to open setup.</string>
+    <string name="action_setup">Setup</string>
+    <string name="action_web_shell">Web Shell</string>
+    <string name="action_launcher">Launcher</string>
+
+    <!-- Guided setup (workflow card) -->
+    <string name="workflow_title_install">Step 1 of 3: Install Termux (F-Droid)</string>
+    <string name="workflow_desc_install">Install Termux first so scripts, pkg, and MovieBox-Tui run natively.</string>
+    <string name="workflow_action_install">Get Termux</string>
+    <string name="workflow_title_permission">Step 2 of 3: Grant Termux Permission</string>
+    <string name="workflow_desc_permission">Allow Termux Link Runner to launch commands directly.</string>
+    <string name="workflow_action_permission">Allow</string>
+    <string name="workflow_title_setup">Step 3 of 3: 1-Time Termux Setup</string>
+    <string name="workflow_desc_setup">Tap Setup: copies 1 line &amp; opens Termux. Just paste + Enter once!</string>
+    <string name="workflow_action_setup">Copy &amp; Open</string>
+    <string name="workflow_action_fix">Fix Now</string>
+
+    <!-- Quick launchers -->
+    <string name="action_run_moviebox">▶ Run MovieBox-Tui</string>
+    <string name="action_paste_run">Paste &amp; Run Link</string>
+
+    <!-- Custom link / command card -->
+    <string name="label_custom_input">Custom Link or Command</string>
+    <string name="action_paste">Paste</string>
+    <string name="action_clear">Clear</string>
+    <string name="hint_input">Paste any GitHub/script URL, wss:// ttyd link, or Termux command…</string>
+    <string name="label_auto_run">Auto-run links shared from browser/apps</string>
+    <string name="action_run_termux">Run in Termux</string>
+    <string name="action_preview_script">Preview Script</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_run_locally">Run Locally</string>
+
+    <!-- Command preview -->
+    <string name="label_command_preview">Command Preview</string>
+    <string name="preview_empty">(ready — tap ▶ Run MovieBox-Tui or paste a link)</string>
+
+    <!-- Log -->
+    <string name="log_empty">Nothing run yet — paste a link or tap Run MovieBox-Tui.</string>
+    <string name="log_launching_moviebox">Launching MovieBox-Tui in Termux…\n</string>
+    <string name="log_loaded_incoming">Loaded incoming link/text.\n</string>
+    <string name="log_auto_running">Auto-running in Termux…\n</string>
+    <string name="log_sent_termux">Sent to Termux -&gt; opening Termux now.\n</string>
+    <string name="log_inspect_hint">Preview works on direct script URLs or GitHub /blob/ file links.\n</string>
+    <string name="log_fetching">Fetching %1$s …\n</string>
+    <string name="log_preview_start">--- Script Preview ---\n</string>
+    <string name="log_preview_end">\n--- End Preview ---\n</string>
+    <string name="log_fetch_failed">Fetch failed: %1$s\n</string>
+    <string name="log_local_error">Local shell error: %1$s\n</string>
+
+    <!-- Toasts -->
+    <string name="toast_clipboard_empty">Clipboard is empty.</string>
+    <string name="toast_need_input">Tap ▶ Run MovieBox-Tui or paste a link first.</string>
+    <string name="toast_need_command">Type a command first (e.g. uname -a or ls).</string>
+    <string name="toast_nothing_to_copy">Nothing to copy.</string>
+    <string name="toast_command_copied">Command copied</string>
+    <string name="toast_setup_copied">Copied! Long-press inside Termux -&gt; Paste -&gt; Enter</string>
+    <string name="toast_install_termux_first">Install Termux from F-Droid first.</string>
+    <string name="toast_web_load_failed">Web Shell failed to load. Tap Web Shell again to retry.</string>
+
+    <!-- Setup dialog -->
+    <string name="dialog_setup_title">Termux Setup (1-Time)</string>
+    <string name="dialog_setup_positive">Copy &amp; Open Termux</string>
+    <string name="dialog_setup_neutral">Get Termux (F-Droid)</string>
+    <string name="dialog_close">Close</string>
+    <string name="setup_dialog_reason">%1$s\n\n%2$s</string>
+    <string name="setup_dialog_body">One-Time Setup (No \'Display over other apps\' needed):\n1. Install Termux from F-Droid FIRST.\n2. Install Termux Link Runner SECOND.\n3. Tap \'Copy &amp; Open Termux\', long-press in Termux -&gt; Paste -&gt; Enter:\n\n%1$s</string>
+
+    <!-- Errors -->
+    <string name="error_permission_denied">RUN_COMMAND permission denied. If Termux was installed AFTER this app, reinstall this app so Android registers the permission.</string>
+    <string name="error_termux_missing">Termux is not installed on this phone yet. Install Termux from F-Droid first.</string>
+    <string name="error_termux_blocked">Termux blocked external execution.\nEnable allow-external-apps = true in Termux, or reinstall Termux Link Runner if Termux was installed afterward.</string>
+    <string name="error_launch_termux">Could not launch Termux: %1$s</string>
 </resources>
