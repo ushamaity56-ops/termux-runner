@@ -12,6 +12,12 @@ A zero-dependency, low-RAM Android app (`minSdk 24`, `targetSdk 34`) that opens,
   - Fixes accidentally joined multi-line commands (e.g., separating `curl -fsSL ...` and `termux-setup-storage`).
 - **Low-RAM Optimized:** Pure Android SDK views (no heavy libraries), 16 KB log cap, and lazy-loaded **Web Shell** (`WebView` only created when opened).
 
+## Design
+- **Dark-only UI:** the app is a terminal tool, so the interface is deliberately dark (`#0B0E14` background, `#3DDC84` accent) and Android is told never to auto-invert it (`android:forceDarkAllowed="false"`). There is no light theme.
+- **Design tokens:** colours, spacing, corner radii and the type scale live in `app/src/main/res/values/{colors,dimens,styles}.xml`; drawables and layouts reference those tokens, never hardcoded hex.
+- **Touch targets:** all native controls are at least 48dp; web-shell buttons at least 44px.
+- **Launcher icon:** adaptive icon (green `>` prompt glyph on the terminal dark background) with legacy vector icons for older devices.
+
 ## Important Install Order on Android
 1. **Install Termux from F-Droid FIRST** (`https://f-droid.org/packages/com.termux/`).
 2. **Install `app-debug.apk` SECOND** (so Android registers Termux's `com.termux.permission.RUN_COMMAND` permission).
@@ -22,6 +28,6 @@ A zero-dependency, low-RAM Android app (`minSdk 24`, `targetSdk 34`) that opens,
 4. Grant the `Run commands in Termux environment` permission prompt when asked.
 
 ## How to Build the `.apk`
-1. Push [termux-link-runner-android](.) to a GitHub repo.
+1. Push `termux-runner` to a GitHub repo.
 2. Open **Actions → Build Android APK → Run workflow**.
 3. Download `termux-link-runner-debug-apk` (`app-debug.apk`), or build locally in Android Studio.
