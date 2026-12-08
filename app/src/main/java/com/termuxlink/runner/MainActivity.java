@@ -9,7 +9,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.graphics.Color;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -19,6 +19,8 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -26,6 +28,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -90,6 +93,10 @@ public class MainActivity extends Activity {
     private FrameLayout webContainer;
     private WebView webView;
     private Button btnToggleMode;
+    private Button btnInspect;
+    private ProgressBar pbInspect;
+    private ProgressBar webProgress;
+    private TextView tvLogEmpty;
     private Switch swInstantRun;
 
     private SharedPreferences prefs;
@@ -117,6 +124,10 @@ public class MainActivity extends Activity {
         btnWorkflowAction = findViewById(R.id.btnWorkflowAction);
         webContainer = findViewById(R.id.webContainer);
         btnToggleMode = findViewById(R.id.btnToggleMode);
+        btnInspect = findViewById(R.id.btnInspect);
+        pbInspect = findViewById(R.id.pbInspect);
+        webProgress = findViewById(R.id.webProgress);
+        tvLogEmpty = findViewById(R.id.tvLogEmpty);
         swInstantRun = findViewById(R.id.swInstantRun);
 
         swInstantRun.setChecked(prefs.getBoolean(PREF_INSTANT_RUN, true));
@@ -158,7 +169,6 @@ public class MainActivity extends Activity {
 
         updateWorkflowState();
         updatePreview();
-        appendLog("Ready. Tap '▶ Run MovieBox-Tui' or 'Paste & Run Link'.\n");
         handleIncomingIntent(getIntent());
     }
 
@@ -198,7 +208,7 @@ public class MainActivity extends Activity {
             } else {
                 pendingRunAfterPermission = false;
                 if (!granted) {
-                    showSetupDialog("RUN_COMMAND permission denied. If Termux was installed AFTER this app, reinstall this app so Android registers the permission.");
+                    showSetupDialog(getString(R.string.error_permission_denied));
                 }
             }
         }
@@ -207,26 +217,26 @@ public class MainActivity extends Activity {
     private void updateWorkflowState() {
         boolean hasTermux = isTermuxInstalled();
         if (!hasTermux) {
-            tvTermuxStatus.setText("Step 1: Install Termux");
-            tvTermuxStatus.setTextColor(Color.parseColor("#F0B429"));
+            tvTermuxStatus.setText(R.string.status_step1);
+            tvTermuxStatus.setTextColor(getColor(R.color.colorWarning));
             workflowCard.setVisibility(View.VISIBLE);
-            tvWorkflowTitle.setText("Step 1 of 3: Install Termux (F-Droid)");
-            tvWorkflowTitle.setTextColor(Color.parseColor("#F0B429"));
-            tvWorkflowDesc.setText("Install Termux first so scripts, pkg, and MovieBox-Tui run natively.");
-            btnWorkflowAction.setText("Get Termux");
+            tvWorkflowTitle.setText(R.string.workflow_title_install);
+            tvWorkflowTitle.setTextColor(getColor(R.color.colorWarning));
+            tvWorkflowDesc.setText(R.string.workflow_desc_install);
+            btnWorkflowAction.setText(R.string.workflow_action_install);
             btnWorkflowAction.setOnClickListener(v -> openTermuxFdroid());
             return;
         }
 
         boolean hasPerm = checkSelfPermission(PERM_RUN_COMMAND) == PackageManager.PERMISSION_GRANTED;
         if (!hasPerm) {
-            tvTermuxStatus.setText("Step 2: Allow Permission");
-            tvTermuxStatus.setTextColor(Color.parseColor("#F0B429"));
+            tvTermuxStatus.setText(R.string.status_step2);
+            tvTermuxStatus.setTextColor(getColor(R.color.colorWarning));
             workflowCard.setVisibility(View.VISIBLE);
-            tvWorkflowTitle.setText("Step 2 of 3: Grant Termux Permission");
-            tvWorkflowTitle.setTextColor(Color.parseColor("#F0B429"));
-            tvWorkflowDesc.setText("Allow Termux Link Runner to launch commands directly.");
-            btnWorkflowAction.setText("Allow");
+            tvWorkflowTitle.setText(R.string.workflow_title_permission);
+            tvWorkflowTitle.setTextColor(getColor(R.color.colorWarning));
+            tvWorkflowDesc.setText(R.string.workflow_desc_permission);
+            btnWorkflowAction.setText(R.string.workflow_action_permission);
             btnWorkflowAction.setOnClickListener(v ->
                     requestPermissions(new String[]{PERM_RUN_COMMAND}, REQ_RUN_COMMAND));
             return;
@@ -234,19 +244,19 @@ public class MainActivity extends Activity {
 
         boolean externalReady = prefs.getBoolean(PREF_EXTERNAL_READY, false);
         if (!externalReady) {
-            tvTermuxStatus.setText("Step 3: 1-Tap Setup");
-            tvTermuxStatus.setTextColor(Color.parseColor("#6CB6FF"));
+            tvTermuxStatus.setText(R.string.status_step3);
+            tvTermuxStatus.setTextColor(getColor(R.color.colorInfo));
             workflowCard.setVisibility(View.VISIBLE);
-            tvWorkflowTitle.setText("Step 3 of 3: 1-Time Termux Setup");
-            tvWorkflowTitle.setTextColor(Color.parseColor("#6CB6FF"));
-            tvWorkflowDesc.setText("Tap Setup: copies 1 line & opens Termux. Just paste + Enter once!");
-            btnWorkflowAction.setText("Copy & Open");
+            tvWorkflowTitle.setText(R.string.workflow_title_setup);
+            tvWorkflowTitle.setTextColor(getColor(R.color.colorInfo));
+            tvWorkflowDesc.setText(R.string.workflow_desc_setup);
+            btnWorkflowAction.setText(R.string.workflow_action_setup);
             btnWorkflowAction.setOnClickListener(v -> copySetupAndOpenTermux());
             return;
         }
 
-        tvTermuxStatus.setText("Termux Ready");
-        tvTermuxStatus.setTextColor(Color.parseColor("#3DDC84"));
+        tvTermuxStatus.setText(R.string.status_ready);
+        tvTermuxStatus.setTextColor(getColor(R.color.colorAccent));
         workflowCard.setVisibility(View.GONE);
     }
 
@@ -259,7 +269,7 @@ public class MainActivity extends Activity {
         etInput.setText(MOVIEBOX_CMD);
         etInput.setSelection(etInput.getText().length());
         updatePreview();
-        appendLog("Launching MovieBox-Tui in Termux...\n");
+        appendLog(getString(R.string.log_launching_moviebox));
         runInTermux();
     }
 
@@ -270,12 +280,30 @@ public class MainActivity extends Activity {
             webView.setLayoutParams(new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT));
-            webView.setBackgroundColor(Color.parseColor("#0B0E14"));
+            webView.setBackgroundColor(getColor(R.color.colorBackground));
             WebSettings settings = webView.getSettings();
             settings.setJavaScriptEnabled(true);
             settings.setDomStorageEnabled(true);
             settings.setCacheMode(WebSettings.LOAD_DEFAULT);
-            webView.setWebViewClient(new WebViewClient());
+            webView.setWebViewClient(new WebViewClient() {
+                @Override
+                public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                    webProgress.setVisibility(View.VISIBLE);
+                }
+
+                @Override
+                public void onPageFinished(WebView view, String url) {
+                    webProgress.setVisibility(View.GONE);
+                }
+
+                @Override
+                public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                    if (request.isForMainFrame()) {
+                        webProgress.setVisibility(View.GONE);
+                        toast(getString(R.string.toast_web_load_failed));
+                    }
+                }
+            });
             webContainer.addView(webView);
         }
         return webView;
@@ -296,14 +324,14 @@ public class MainActivity extends Activity {
             etInput.setText(text);
             etInput.setSelection(etInput.getText().length());
         } else {
-            toast("Clipboard is empty.");
+            toast(getString(R.string.toast_clipboard_empty));
         }
     }
 
     private void pasteAndRun() {
         String text = readClipboardText();
         if (text.isEmpty()) {
-            toast("Clipboard is empty.");
+            toast(getString(R.string.toast_clipboard_empty));
             return;
         }
         etInput.setText(text);
@@ -332,9 +360,9 @@ public class MainActivity extends Activity {
         if (incoming != null && !incoming.trim().isEmpty()) {
             etInput.setText(incoming.trim());
             updatePreview();
-            appendLog("Loaded incoming link/text.\n");
+            appendLog(getString(R.string.log_loaded_incoming));
             if (forceAutorun || swInstantRun.isChecked()) {
-                appendLog("Auto-running in Termux...\n");
+                appendLog(getString(R.string.log_auto_running));
                 mainHandler.post(this::runInTermux);
             }
         }
@@ -404,7 +432,7 @@ public class MainActivity extends Activity {
     private void updatePreview() {
         ParsedTarget parsed = parseInput(etInput.getText().toString());
         if (parsed.command.isEmpty()) {
-            tvPreparedCmd.setText("(ready — tap ▶ Run MovieBox-Tui or paste a link)");
+            tvPreparedCmd.setText(R.string.preview_empty);
         } else {
             tvPreparedCmd.setText(parsed.command);
         }
@@ -414,7 +442,7 @@ public class MainActivity extends Activity {
         String rawText = etInput.getText().toString().trim();
         ParsedTarget parsed = parseInput(rawText);
         if (parsed.command.isEmpty()) {
-            toast("Tap ▶ Run MovieBox-Tui or paste a link first.");
+            toast(getString(R.string.toast_need_input));
             return;
         }
         prefs.edit().putString(PREF_LAST_INPUT, rawText).apply();
@@ -424,7 +452,7 @@ public class MainActivity extends Activity {
             return;
         }
         if (!isTermuxInstalled()) {
-            showSetupDialog("Termux is not installed on this phone yet. Install Termux from F-Droid first.");
+            showSetupDialog(getString(R.string.error_termux_missing));
             return;
         }
 
@@ -451,7 +479,7 @@ public class MainActivity extends Activity {
             }
             prefs.edit().putBoolean(PREF_EXTERNAL_READY, true).apply();
             updateWorkflowState();
-            appendLog("Sent to Termux -> opening Termux now.\n");
+            appendLog(getString(R.string.log_sent_termux));
             // Bring Termux to foreground directly from this foreground app (no Display Over Apps needed)
             Intent launch = getPackageManager().getLaunchIntentForPackage(TERMUX_PACKAGE);
             if (launch != null) {
@@ -464,19 +492,21 @@ public class MainActivity extends Activity {
         } catch (SecurityException se) {
             prefs.edit().putBoolean(PREF_EXTERNAL_READY, false).apply();
             updateWorkflowState();
-            showSetupDialog("Termux blocked external execution.\nEnable allow-external-apps = true in Termux, or reinstall Termux Link Runner if Termux was installed afterward.");
+            showSetupDialog(getString(R.string.error_termux_blocked));
         } catch (Exception e) {
-            showSetupDialog("Could not launch Termux: " + e.getMessage());
+            showSetupDialog(getString(R.string.error_launch_termux, e.getMessage()));
         }
     }
 
     private void inspectScript() {
         ParsedTarget parsed = parseInput(etInput.getText().toString());
         if (parsed.fetchUrl == null) {
-            appendLog("Inspect works on direct script URLs or GitHub /blob/ file links.\n");
+            appendLog(getString(R.string.log_inspect_hint));
             return;
         }
-        appendLog("Fetching " + parsed.fetchUrl + " ...\n");
+        btnInspect.setEnabled(false);
+        pbInspect.setVisibility(View.VISIBLE);
+        appendLog(getString(R.string.log_fetching, parsed.fetchUrl));
         executor.execute(() -> {
             HttpURLConnection conn = null;
             try {
@@ -495,19 +525,30 @@ public class MainActivity extends Activity {
                     }
                 }
                 String body = sb.toString();
-                mainHandler.post(() -> appendLog("--- Script Preview ---\n" + body + "\n--- End Preview ---\n"));
+                mainHandler.post(() -> {
+                    appendLog(getString(R.string.log_preview_start) + body + getString(R.string.log_preview_end));
+                    finishInspect();
+                });
             } catch (Exception e) {
-                mainHandler.post(() -> appendLog("Fetch failed: " + e.getMessage() + "\n"));
+                mainHandler.post(() -> {
+                    appendLog(getString(R.string.log_fetch_failed, e.getMessage()));
+                    finishInspect();
+                });
             } finally {
                 if (conn != null) conn.disconnect();
             }
         });
     }
 
+    private void finishInspect() {
+        btnInspect.setEnabled(true);
+        pbInspect.setVisibility(View.GONE);
+    }
+
     private void runLocalAndroidShell() {
         String raw = etInput.getText().toString().trim();
         if (raw.isEmpty()) {
-            toast("Type a command first (e.g. uname -a or ls).");
+            toast(getString(R.string.toast_need_command));
             return;
         }
         appendLog("$ " + raw + "\n");
@@ -530,7 +571,7 @@ public class MainActivity extends Activity {
                     appendLog("[exit " + exit + "]\n");
                 });
             } catch (Exception e) {
-                mainHandler.post(() -> appendLog("Local shell error: " + e.getMessage() + "\n"));
+                mainHandler.post(() -> appendLog(getString(R.string.log_local_error, e.getMessage())));
             }
         });
     }
@@ -538,10 +579,10 @@ public class MainActivity extends Activity {
     private void copyPreparedCommand() {
         ParsedTarget parsed = parseInput(etInput.getText().toString());
         if (parsed.command.isEmpty()) {
-            toast("Nothing to copy.");
+            toast(getString(R.string.toast_nothing_to_copy));
             return;
         }
-        copyText(parsed.command, "Command copied");
+        copyText(parsed.command, getString(R.string.toast_command_copied));
     }
 
     private void copyText(String text, String msg) {
@@ -557,7 +598,7 @@ public class MainActivity extends Activity {
         if (webMode) {
             launcherPanel.setVisibility(View.GONE);
             webContainer.setVisibility(View.VISIBLE);
-            btnToggleMode.setText("Launcher");
+            btnToggleMode.setText(R.string.action_launcher);
             WebView wv = getOrCreateWebView();
             String raw = etInput.getText().toString().trim();
             String url = "file:///android_asset/web/index.html";
@@ -571,12 +612,12 @@ public class MainActivity extends Activity {
         } else {
             webContainer.setVisibility(View.GONE);
             launcherPanel.setVisibility(View.VISIBLE);
-            btnToggleMode.setText("Web Shell");
+            btnToggleMode.setText(R.string.action_web_shell);
         }
     }
 
     private void copySetupAndOpenTermux() {
-        copyText(SETUP_CMD, "Copied! Long-press inside Termux -> Paste -> Enter");
+        copyText(SETUP_CMD, getString(R.string.toast_setup_copied));
         prefs.edit().putBoolean(PREF_EXTERNAL_READY, true).apply();
         updateWorkflowState();
         Intent launch = getPackageManager().getLaunchIntentForPackage(TERMUX_PACKAGE);
@@ -584,28 +625,27 @@ public class MainActivity extends Activity {
             launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(launch);
         } else {
-            toast("Install Termux from F-Droid first.");
+            toast(getString(R.string.toast_install_termux_first));
         }
     }
 
     private void showSetupDialog(String reason) {
-        String msg = (reason != null ? reason + "\n\n" : "")
-                + "One-Time Setup (No 'Display over other apps' needed):\n"
-                + "1. Install Termux from F-Droid FIRST.\n"
-                + "2. Install Termux Link Runner SECOND.\n"
-                + "3. Tap 'Copy & Open Termux', long-press in Termux -> Paste -> Enter:\n\n"
-                + SETUP_CMD;
+        String body = getString(R.string.setup_dialog_body, SETUP_CMD);
+        String msg = reason != null
+                ? getString(R.string.setup_dialog_reason, reason, body)
+                : body;
 
         new AlertDialog.Builder(this)
-                .setTitle("Termux Setup (1-Time)")
+                .setTitle(R.string.dialog_setup_title)
                 .setMessage(msg)
-                .setPositiveButton("Copy & Open Termux", (d, w) -> copySetupAndOpenTermux())
-                .setNeutralButton("Get Termux (F-Droid)", (d, w) -> openTermuxFdroid())
-                .setNegativeButton("Close", null)
+                .setPositiveButton(R.string.dialog_setup_positive, (d, w) -> copySetupAndOpenTermux())
+                .setNeutralButton(R.string.dialog_setup_neutral, (d, w) -> openTermuxFdroid())
+                .setNegativeButton(R.string.dialog_close, null)
                 .show();
     }
 
     private void appendLog(String text) {
+        if (tvLogEmpty != null) tvLogEmpty.setVisibility(View.GONE);
         tvOutput.append(text);
         CharSequence current = tvOutput.getText();
         if (current.length() > MAX_LOG_CHARS) {
