@@ -88,10 +88,13 @@ public class MainActivity extends Activity {
                     // Preflight: a newer curl with an old openssl breaks with
                     // "cannot locate symbol SSL_set_quic_tls_early_data_enabled"
                     // and the installer never downloads. Repair packages first.
+                    // NOTE: plain upgrade HOLDS BACK openssl, so curl stays
+                    // broken even when upgrade succeeds - full-upgrade is
+                    // required, it pulls the held-back openssl update.
                     + "  if ! curl --version >/dev/null 2>&1; then\n"
-                    + "    echo 'curl looks broken - repairing packages first...'\n"
-                    + "    pkg upgrade -y || { dpkg --configure -a; apt update && apt upgrade -y; }\n"
-                    + "    curl --version >/dev/null 2>&1 || echo 'curl is still broken: in Termux run termux-change-repo, pick the official origin repo, then apt update && apt upgrade -y'\n"
+                    + "    echo 'curl looks broken - repairing packages first (full-upgrade)...'\n"
+                    + "    apt update && apt full-upgrade -y || { dpkg --configure -a; apt update && apt full-upgrade -y; }\n"
+                    + "    curl --version >/dev/null 2>&1 || echo 'curl is still broken: in Termux run termux-change-repo, pick the official origin repo, then apt update && apt full-upgrade -y'\n"
                     + "  fi\n"
                     + "  pkg update && pkg install -y curl tar termux-tools termux-am && \\\n"
                     // Pick the installer for this phone's chip: 64-bit phones
