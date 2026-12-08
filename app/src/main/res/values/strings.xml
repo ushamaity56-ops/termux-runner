@@ -21,7 +21,7 @@
     <string name="workflow_desc_permission">Allow Termux Link Runner to launch commands directly.</string>
     <string name="workflow_action_permission">Allow</string>
     <string name="workflow_title_setup">Step 3 of 3: 1-Time Termux Setup</string>
-    <string name="workflow_desc_setup">Tap Setup: copies 1 line &amp; opens Termux. Just paste + Enter once!</string>
+    <string name="workflow_desc_setup">Tap Setup: copies 1 line &amp; opens Termux. Just paste + Enter once! Android 11: also allow \'Display over other apps\' for Termux in Settings.</string>
     <string name="workflow_action_setup">Copy &amp; Open</string>
     <string name="workflow_action_fix">Fix Now</string>
 
@@ -73,7 +73,7 @@
     <string name="dialog_setup_neutral">Get Termux (F-Droid)</string>
     <string name="dialog_close">Close</string>
     <string name="setup_dialog_reason">%1$s\n\n%2$s</string>
-    <string name="setup_dialog_body">One-Time Setup (No \'Display over other apps\' needed):\n1. Install Termux from F-Droid FIRST.\n2. Install Termux Link Runner SECOND.\n3. Tap \'Copy &amp; Open Termux\', long-press in Termux -&gt; Paste -&gt; Enter:\n\n%1$s</string>
+    <string name="setup_dialog_body">One-Time Setup:\n1. Install Termux from F-Droid FIRST.\n2. Install Termux Link Runner SECOND.\n3. Tap \'Copy &amp; Open Termux\', long-press in Termux -&gt; Paste -&gt; Enter:\n\n%1$s\n\n4. On Android 11, if tapping Run does nothing, also turn ON \'Display over other apps\' for Termux in Android Settings -&gt; Apps -&gt; Termux.</string>
 
     <!-- Errors -->
     <string name="error_permission_denied">RUN_COMMAND permission denied. If Termux was installed AFTER this app, reinstall this app so Android registers the permission.</string>
