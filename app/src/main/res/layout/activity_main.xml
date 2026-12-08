@@ -2,20 +2,20 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B0E14"
+    android:background="@color/colorBackground"
     android:orientation="vertical">
 
     <!-- Top Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#131822"
+        android:background="@color/colorSurface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="14dp"
-        android:paddingTop="10dp"
-        android:paddingEnd="14dp"
-        android:paddingBottom="10dp">
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="@dimen/spacing_8"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/spacing_8">
 
         <LinearLayout
             android:layout_width="0dp"
@@ -26,51 +26,55 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Termux Link Runner"
-                android:textColor="#E6EDF3"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:text="@string/app_name"
+                android:textAppearance="@style/TextAppearance.Termux.Title" />
 
             <TextView
                 android:id="@+id/tvTermuxStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
+                android:layout_marginTop="@dimen/spacing_4"
                 android:background="@drawable/bg_pill"
-                android:paddingStart="8dp"
-                android:paddingTop="2dp"
-                android:paddingEnd="8dp"
-                android:paddingBottom="2dp"
-                android:text="Checking Termux..."
-                android:textColor="#3DDC84"
-                android:textSize="10sp" />
+                android:clickable="true"
+                android:contentDescription="@string/desc_status_pill"
+                android:drawableEnd="@drawable/ic_chevron_right"
+                android:drawablePadding="@dimen/spacing_4"
+                android:focusable="true"
+                android:paddingStart="@dimen/spacing_8"
+                android:paddingTop="@dimen/spacing_4"
+                android:paddingEnd="@dimen/spacing_8"
+                android:paddingBottom="@dimen/spacing_4"
+                android:text="@string/status_checking"
+                android:textAppearance="@style/TextAppearance.Termux.StatusPill" />
         </LinearLayout>
 
         <Button
             android:id="@+id/btnSetupGuide"
             android:layout_width="wrap_content"
-            android:layout_height="34dp"
-            android:layout_marginEnd="6dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/spacing_6"
             android:background="@drawable/bg_btn_secondary"
+            android:minHeight="@dimen/touch_target"
             android:minWidth="0dp"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:text="Setup"
+            android:paddingStart="@dimen/spacing_12"
+            android:paddingEnd="@dimen/spacing_12"
+            android:text="@string/action_setup"
             android:textAllCaps="false"
-            android:textColor="#F0B429"
+            android:textColor="@color/colorWarning"
             android:textSize="12sp" />
 
         <Button
             android:id="@+id/btnToggleMode"
             android:layout_width="wrap_content"
-            android:layout_height="34dp"
+            android:layout_height="wrap_content"
             android:background="@drawable/bg_btn_secondary"
+            android:minHeight="@dimen/touch_target"
             android:minWidth="0dp"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:text="Web Shell"
+            android:paddingStart="@dimen/spacing_12"
+            android:paddingEnd="@dimen/spacing_12"
+            android:text="@string/action_web_shell"
             android:textAllCaps="false"
-            android:textColor="#E6EDF3"
+            android:textColor="@color/colorOnSurface"
             android:textSize="12sp" />
     </LinearLayout>
 
@@ -82,23 +86,23 @@
         android:layout_weight="1"
         android:animateLayoutChanges="true"
         android:orientation="vertical"
-        android:padding="12dp">
+        android:padding="@dimen/screen_padding">
 
         <!-- Guided Single-Workflow Setup Card (auto-hides once ready) -->
         <LinearLayout
             android:id="@+id/workflowCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
+            android:layout_marginBottom="@dimen/spacing_12"
             android:background="@drawable/bg_card"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="12dp">
+            android:padding="@dimen/card_padding">
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="10dp"
+                android:layout_marginEnd="@dimen/spacing_10"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
@@ -106,8 +110,8 @@
                     android:id="@+id/tvWorkflowTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Step 1 of 3: Install Termux"
-                    android:textColor="#F0B429"
+                    android:text="@string/workflow_title_install"
+                    android:textColor="@color/colorWarning"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -115,23 +119,24 @@
                     android:id="@+id/tvWorkflowDesc"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Install Termux from F-Droid so links run natively."
-                    android:textColor="#8B98AD"
-                    android:textSize="11sp" />
+                    android:layout_marginTop="@dimen/spacing_2"
+                    android:text="@string/workflow_desc_install"
+                    android:textAppearance="@style/TextAppearance.Termux.Caption"
+                    android:textSize="12sp" />
             </LinearLayout>
 
             <Button
                 android:id="@+id/btnWorkflowAction"
                 android:layout_width="wrap_content"
-                android:layout_height="36dp"
-                android:background="@drawable/bg_btn_primary"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_btn_secondary"
+                android:minHeight="@dimen/touch_target"
                 android:minWidth="0dp"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
-                android:text="Fix Now"
+                android:paddingStart="@dimen/spacing_12"
+                android:paddingEnd="@dimen/spacing_12"
+                android:text="@string/workflow_action_fix"
                 android:textAllCaps="false"
-                android:textColor="#06130B"
+                android:textColor="@color/colorWarning"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -140,31 +145,31 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
+            android:layout_marginBottom="@dimen/spacing_12"
             android:orientation="horizontal">
 
             <Button
                 android:id="@+id/btnPresetMovieBox"
                 android:layout_width="0dp"
-                android:layout_height="46dp"
-                android:layout_marginEnd="8dp"
+                android:layout_height="@dimen/control_height"
+                android:layout_marginEnd="@dimen/spacing_8"
                 android:layout_weight="1.15"
                 android:background="@drawable/bg_btn_primary"
-                android:text="▶ Run MovieBox-Tui"
+                android:text="@string/action_run_moviebox"
                 android:textAllCaps="false"
-                android:textColor="#06130B"
+                android:textColor="@color/colorOnAccent"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
             <Button
                 android:id="@+id/btnPasteRun"
                 android:layout_width="0dp"
-                android:layout_height="46dp"
+                android:layout_height="@dimen/control_height"
                 android:layout_weight="1"
                 android:background="@drawable/bg_btn_secondary"
-                android:text="Paste &amp; Run Link"
+                android:text="@string/action_paste_run"
                 android:textAllCaps="false"
-                android:textColor="#6CB6FF"
+                android:textColor="@color/colorInfo"
                 android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -175,50 +180,50 @@
             android:layout_height="wrap_content"
             android:background="@drawable/bg_card"
             android:orientation="vertical"
-            android:padding="12dp">
+            android:padding="@dimen/card_padding">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingBottom="6dp">
+                android:paddingBottom="@dimen/spacing_6">
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Custom Link or Command"
-                    android:textColor="#8B98AD"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+                    android:text="@string/label_custom_input"
+                    android:textAppearance="@style/TextAppearance.Termux.SectionLabel" />
 
                 <Button
                     android:id="@+id/btnPaste"
                     android:layout_width="wrap_content"
-                    android:layout_height="28dp"
-                    android:layout_marginEnd="6dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/spacing_6"
                     android:background="@drawable/bg_btn_secondary"
+                    android:minHeight="@dimen/touch_target"
                     android:minWidth="0dp"
-                    android:paddingStart="10dp"
-                    android:paddingEnd="10dp"
-                    android:text="Paste"
+                    android:paddingStart="@dimen/spacing_12"
+                    android:paddingEnd="@dimen/spacing_12"
+                    android:text="@string/action_paste"
                     android:textAllCaps="false"
-                    android:textColor="#6CB6FF"
-                    android:textSize="11sp" />
+                    android:textColor="@color/colorInfo"
+                    android:textSize="12sp" />
 
                 <Button
                     android:id="@+id/btnClearInput"
                     android:layout_width="wrap_content"
-                    android:layout_height="28dp"
+                    android:layout_height="wrap_content"
                     android:background="@drawable/bg_btn_secondary"
+                    android:minHeight="@dimen/touch_target"
                     android:minWidth="0dp"
-                    android:paddingStart="10dp"
-                    android:paddingEnd="10dp"
-                    android:text="Clear"
+                    android:paddingStart="@dimen/spacing_12"
+                    android:paddingEnd="@dimen/spacing_12"
+                    android:text="@string/action_clear"
                     android:textAllCaps="false"
-                    android:textColor="#8B98AD"
-                    android:textSize="11sp" />
+                    android:textColor="@color/colorMuted"
+                    android:textSize="12sp" />
             </LinearLayout>
 
             <EditText
@@ -227,13 +232,13 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_input"
                 android:gravity="top|start"
-                android:hint="Paste any GitHub/script URL, wss:// ttyd link, or Termux command..."
+                android:hint="@string/hint_input"
                 android:inputType="textMultiLine|textNoSuggestions"
                 android:maxLines="4"
                 android:minLines="3"
-                android:padding="10dp"
-                android:textColor="#E6EDF3"
-                android:textColorHint="#637085"
+                android:padding="@dimen/spacing_10"
+                android:textColor="@color/colorOnSurface"
+                android:textColorHint="@color/colorHint"
                 android:textSize="13sp"
                 android:typeface="monospace" />
 
@@ -241,17 +246,19 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/spacing_8"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <TextView
+                    android:id="@+id/tvInstantRunLabel"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Auto-run links shared from browser/apps"
-                    android:textColor="#8B98AD"
-                    android:textSize="11sp" />
+                    android:labelFor="@id/swInstantRun"
+                    android:text="@string/label_auto_run"
+                    android:textAppearance="@style/TextAppearance.Termux.Body"
+                    android:textColor="@color/colorMuted" />
 
                 <Switch
                     android:id="@+id/swInstantRun"
@@ -264,55 +271,55 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="@dimen/spacing_10"
                 android:orientation="horizontal">
 
                 <Button
                     android:id="@+id/btnRunTermux"
                     android:layout_width="0dp"
-                    android:layout_height="40dp"
-                    android:layout_marginEnd="6dp"
+                    android:layout_height="@dimen/control_height"
+                    android:layout_marginEnd="@dimen/spacing_6"
                     android:layout_weight="1.4"
                     android:background="@drawable/bg_btn_primary"
-                    android:text="Run in Termux"
+                    android:text="@string/action_run_termux"
                     android:textAllCaps="false"
-                    android:textColor="#06130B"
+                    android:textColor="@color/colorOnAccent"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <Button
                     android:id="@+id/btnInspect"
                     android:layout_width="0dp"
-                    android:layout_height="40dp"
-                    android:layout_marginEnd="6dp"
+                    android:layout_height="@dimen/control_height"
+                    android:layout_marginEnd="@dimen/spacing_6"
                     android:layout_weight="0.9"
                     android:background="@drawable/bg_btn_secondary"
-                    android:text="Inspect"
+                    android:text="@string/action_preview_script"
                     android:textAllCaps="false"
-                    android:textColor="#E6EDF3"
+                    android:textColor="@color/colorOnSurface"
                     android:textSize="12sp" />
 
                 <Button
                     android:id="@+id/btnCopy"
                     android:layout_width="0dp"
-                    android:layout_height="40dp"
-                    android:layout_marginEnd="6dp"
+                    android:layout_height="@dimen/control_height"
+                    android:layout_marginEnd="@dimen/spacing_6"
                     android:layout_weight="0.8"
                     android:background="@drawable/bg_btn_secondary"
-                    android:text="Copy"
+                    android:text="@string/action_copy"
                     android:textAllCaps="false"
-                    android:textColor="#E6EDF3"
+                    android:textColor="@color/colorOnSurface"
                     android:textSize="12sp" />
 
                 <Button
                     android:id="@+id/btnRunLocal"
                     android:layout_width="0dp"
-                    android:layout_height="40dp"
+                    android:layout_height="@dimen/control_height"
                     android:layout_weight="0.85"
                     android:background="@drawable/bg_btn_secondary"
-                    android:text="Local"
+                    android:text="@string/action_run_locally"
                     android:textAllCaps="false"
-                    android:textColor="#6CB6FF"
+                    android:textColor="@color/colorInfo"
                     android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
@@ -321,31 +328,43 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="@dimen/spacing_12"
             android:background="@drawable/bg_card"
             android:orientation="vertical"
-            android:padding="10dp">
+            android:padding="@dimen/card_padding_compact">
 
-            <TextView
-                android:id="@+id/tvPreparedLabel"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Command Preview"
-                android:textColor="#8B98AD"
-                android:textSize="11sp"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvPreparedLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/label_command_preview"
+                    android:textAppearance="@style/TextAppearance.Termux.SectionLabel" />
+
+                <ProgressBar
+                    android:id="@+id/pbInspect"
+                    style="?android:attr/progressBarStyleSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:indeterminate="true"
+                    android:visibility="gone" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvPreparedCmd"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="@dimen/spacing_4"
                 android:maxLines="4"
-                android:text="(ready — tap ▶ Run MovieBox-Tui or paste a link)"
-                android:textColor="#3DDC84"
-                android:textIsSelectable="true"
-                android:textSize="12sp"
-                android:typeface="monospace" />
+                android:text="@string/preview_empty"
+                android:textAppearance="@style/TextAppearance.Termux.Mono"
+                android:textIsSelectable="true" />
         </LinearLayout>
 
         <!-- Output Log Card -->
@@ -353,20 +372,33 @@
             android:id="@+id/scrollLog"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="@dimen/spacing_12"
             android:layout_weight="1"
             android:background="@drawable/bg_card"
-            android:padding="10dp">
+            android:padding="@dimen/card_padding_compact">
 
-            <TextView
-                android:id="@+id/tvOutput"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:lineSpacingExtra="2dp"
-                android:textColor="#E6EDF3"
-                android:textIsSelectable="true"
-                android:textSize="12sp"
-                android:typeface="monospace" />
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvLogEmpty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/log_empty"
+                    android:textAppearance="@style/TextAppearance.Termux.Body"
+                    android:textColor="@color/colorMuted" />
+
+                <TextView
+                    android:id="@+id/tvOutput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingExtra="2dp"
+                    android:textAppearance="@style/TextAppearance.Termux.Mono"
+                    android:textColor="@color/colorOnSurface"
+                    android:textIsSelectable="true" />
+            </LinearLayout>
         </ScrollView>
     </LinearLayout>
 
@@ -376,6 +408,15 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:visibility="gone" />
+        android:visibility="gone">
+
+        <ProgressBar
+            android:id="@+id/webProgress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:indeterminate="true"
+            android:visibility="gone" />
+    </FrameLayout>
 
 </LinearLayout>
