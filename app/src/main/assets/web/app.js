@@ -33,6 +33,7 @@
   const cmdInput = document.getElementById('cmd-input');
   const keyCtrl = document.getElementById('key-ctrl');
   const keyAlt = document.getElementById('key-alt');
+  const btnJumpLatest = document.getElementById('btn-jump-latest');
 
   // Shell State
   let cwd = HOME_PATH;
@@ -121,7 +122,16 @@
     }
   }
 
+  function isNearBottom() {
+    return terminalWrap.scrollHeight - terminalWrap.scrollTop - terminalWrap.clientHeight < 80;
+  }
+
+  function updateJumpButton() {
+    if (btnJumpLatest) btnJumpLatest.classList.toggle('hidden', isNearBottom());
+  }
+
   function printLine(text, cls = '') {
+    const stickToBottom = isNearBottom();
     const div = document.createElement('div');
     div.className = 'line' + (cls ? ' ' + cls : '');
     div.textContent = text;
@@ -129,7 +139,8 @@
     while (terminalOutput.childElementCount > MAX_TERMINAL_LINES) {
       terminalOutput.removeChild(terminalOutput.firstElementChild);
     }
-    terminalWrap.scrollTop = terminalWrap.scrollHeight;
+    if (stickToBottom) terminalWrap.scrollTop = terminalWrap.scrollHeight;
+    updateJumpButton();
   }
 
   function printBanner() {
@@ -1053,13 +1064,36 @@
     }
   });
 
-  btnHost.addEventListener('click', () => hostModal.classList.remove('hidden'));
-  btnCloseModal.addEventListener('click', () => hostModal.classList.add('hidden'));
+  let lastFocusedBeforeModal = null;
+  function openModal() {
+    lastFocusedBeforeModal = document.activeElement;
+    hostModal.classList.remove('hidden');
+    btnCloseModal.focus();
+  }
+  function closeModal() {
+    hostModal.classList.add('hidden');
+    if (lastFocusedBeforeModal && lastFocusedBeforeModal.focus) {
+      lastFocusedBeforeModal.focus();
+    }
+  }
+  btnHost.addEventListener('click', openModal);
+  btnCloseModal.addEventListener('click', closeModal);
   hostModal.addEventListener('click', (e) => {
-    if (e.target === hostModal) hostModal.classList.add('hidden');
+    if (e.target === hostModal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !hostModal.classList.contains('hidden')) closeModal();
   });
 
   terminalWrap.addEventListener('click', () => cmdInput.focus());
+  terminalWrap.addEventListener('scroll', updateJumpButton);
+  if (btnJumpLatest) {
+    btnJumpLatest.addEventListener('click', () => {
+      terminalWrap.scrollTop = terminalWrap.scrollHeight;
+      updateJumpButton();
+      cmdInput.focus();
+    });
+  }
 
   promptForm.addEventListener('submit', async (e) => {
     e.preventDefault();
