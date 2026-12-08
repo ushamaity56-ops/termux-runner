@@ -63,6 +63,25 @@ here cannot create releases or forks.
    the background), also turn ON **Display over other apps** for Termux in
    Android Settings → Apps → Termux.
 
+### Xiaomi / MIUI / HyperOS phones (e.g. Redmi A3)
+
+Some Xiaomi phones appear to have NO "Display over other apps" permission —
+it lives under a different name: **Settings → Apps → Manage apps → Termux →
+Other permissions → "Display pop-up windows while running in the
+background"** (also under Settings → Privacy protection → Special
+permissions → Display over other apps). MIUI has a second gate: even with
+the system permission granted, background pop-ups stay blocked without that
+MIUI toggle. The app detects Xiaomi phones and shows this wording in its
+guided setup automatically.
+
+Also keep Termux alive on Xiaomi: set its **Battery saver to "No
+restrictions"** (Settings → Apps → Termux → Battery saver) and **lock
+Termux in the Recents screen** so the system does not kill it.
+
+**Fallback that always works, on any phone:** open Termux first so it is in
+the foreground, then tap Run in Termux Link Runner (or run the commands
+directly inside Termux) — no overlay permission needed at all.
+
 ## How to Build the `.apk`
 1. Push `termux-runner` to a GitHub repo.
 2. Open **Actions → Build Android APK → Run workflow**.
