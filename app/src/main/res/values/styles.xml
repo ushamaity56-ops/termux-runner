@@ -1,8 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+      Dark-only by design: Termux Link Runner is a terminal tool and its
+      identity is the dark terminal palette. forceDarkAllowed="false" makes
+      that choice explicit so Android never auto-inverts the UI on devices
+      with force-dark enabled.
+    -->
     <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
-        <item name="android:colorBackground">#0B0E14</item>
-        <item name="android:windowBackground">#0B0E14</item>
-        <item name="android:statusBarColor">#131822</item>
-        <item name="android:navigationBarColor">#0B0E14</item>
+        <item name="android:colorBackground">@color/colorBackground</item>
+        <item name="android:windowBackground">@color/colorBackground</item>
+        <item name="android:statusBarColor">@color/colorSurface</item>
+        <item name="android:navigationBarColor">@color/colorBackground</item>
+        <item name="android:colorAccent">@color/colorAccent</item>
+        <item name="android:colorControlActivated">@color/colorAccent</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+
+    <!-- Type scale (12sp floor for readable body copy) -->
+    <style name="TextAppearance.Termux.Title" parent="android:TextAppearance">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
+    </style>
+
+    <style name="TextAppearance.Termux.SectionLabel" parent="android:TextAppearance">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/colorMuted</item>
+    </style>
+
+    <style name="TextAppearance.Termux.Body" parent="android:TextAppearance">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
+    </style>
+
+    <style name="TextAppearance.Termux.Caption" parent="android:TextAppearance">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/colorMuted</item>
+    </style>
+
+    <style name="TextAppearance.Termux.Mono" parent="android:TextAppearance">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/colorAccent</item>
+        <item name="android:typeface">monospace</item>
+    </style>
+
+    <style name="TextAppearance.Termux.StatusPill" parent="android:TextAppearance">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/colorAccent</item>
     </style>
 </resources>

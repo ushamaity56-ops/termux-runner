@@ -18,6 +18,13 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 html,
 body {
   margin: 0;
@@ -114,6 +121,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 5px 9px;
+  min-height: 44px;
   font-size: 0.74rem;
   cursor: pointer;
 }
@@ -122,8 +130,11 @@ body {
   transform: scale(0.97);
 }
 
-/* Loader Bar */
+/* Loader Bar (sticky so the link input stays reachable while scrolling) */
 .loader-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   padding: 8px 10px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
@@ -144,7 +155,7 @@ body {
   border-radius: 6px;
   padding: 8px 10px;
   font-family: var(--mono);
-  font-size: 0.8rem;
+  font-size: 1rem;
   outline: none;
 }
 
@@ -158,6 +169,7 @@ body {
   border: none;
   border-radius: 6px;
   padding: 0 14px;
+  min-height: 44px;
   font-weight: 700;
   font-size: 0.82rem;
   cursor: pointer;
@@ -182,6 +194,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 3px 10px;
+  min-height: 32px;
   font-family: var(--mono);
   font-size: 0.7rem;
   white-space: nowrap;
@@ -273,6 +286,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 6px 10px;
+  min-height: 44px;
   font-size: 0.76rem;
   text-decoration: none;
   cursor: pointer;
@@ -352,7 +366,7 @@ body {
   border: none;
   color: var(--text);
   font-family: var(--mono);
-  font-size: 0.85rem;
+  font-size: 1rem;
   outline: none;
   padding: 4px 0;
 }
@@ -374,6 +388,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 5px;
   padding: 8px 2px;
+  min-height: 44px;
   font-family: var(--mono);
   font-size: 0.7rem;
   font-weight: 600;
@@ -390,6 +405,24 @@ body {
   background: var(--accent-dim);
   color: var(--accent);
   border-color: var(--accent);
+}
+
+/* Jump to latest output (shown when the user has scrolled up) */
+.jump-latest {
+  position: fixed;
+  right: 12px;
+  bottom: 116px;
+  z-index: 20;
+  background: var(--accent);
+  color: #06130b;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
 }
 
 /* Modal */
