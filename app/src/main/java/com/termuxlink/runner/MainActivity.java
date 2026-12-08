@@ -78,7 +78,7 @@ public class MainActivity extends Activity {
     // install-arm32.sh and update this URL. Tarball SHA-256:
     // 9c25f80dce4f7592ed9266bb0bd6913ecf932055d9799982095ba20df545f433
     private static final String MOVIEBOX_ARM32_INSTALLER_URL =
-            "https://muse.ai/files/1540263229176211/1156781760546273/iulyzct2dn96gqhtzu31raef/install-arm32.sh";
+            "https://muse.ai/files/1540263229176211/1797933984837977/a959g62qzjgr53j2zco6oozj/install-arm32.sh";
 
     private static final String MOVIEBOX_CMD =
             "export PATH=\"$HOME/.local/bin:$PREFIX/bin:$PATH\"\n"
@@ -88,10 +88,13 @@ public class MainActivity extends Activity {
                     // Preflight: a newer curl with an old openssl breaks with
                     // "cannot locate symbol SSL_set_quic_tls_early_data_enabled"
                     // and the installer never downloads. Repair packages first.
+                    // NOTE: plain upgrade HOLDS BACK openssl, so curl stays
+                    // broken even when upgrade succeeds - full-upgrade is
+                    // required, it pulls the held-back openssl update.
                     + "  if ! curl --version >/dev/null 2>&1; then\n"
-                    + "    echo 'curl looks broken - repairing packages first...'\n"
-                    + "    pkg upgrade -y || { dpkg --configure -a; apt update && apt upgrade -y; }\n"
-                    + "    curl --version >/dev/null 2>&1 || echo 'curl is still broken: in Termux run termux-change-repo, pick the official origin repo, then apt update && apt upgrade -y'\n"
+                    + "    echo 'curl looks broken - repairing packages first (full-upgrade)...'\n"
+                    + "    apt update && apt full-upgrade -y || { dpkg --configure -a; apt update && apt full-upgrade -y; }\n"
+                    + "    curl --version >/dev/null 2>&1 || echo 'curl is still broken: in Termux run termux-change-repo, pick the official origin repo, then apt update && apt full-upgrade -y'\n"
                     + "  fi\n"
                     + "  pkg update && pkg install -y curl tar termux-tools termux-am && \\\n"
                     // Pick the installer for this phone's chip: 64-bit phones
@@ -99,7 +102,7 @@ public class MainActivity extends Activity {
                     + "  case \"$(uname -m)\" in\n"
                     + "    aarch64|arm64)\n"
                     + "      curl -fsSL https://raw.githubusercontent.com/mesamirh/MovieBox-Tui/main/install.sh | bash ;;\n"
-                    + "    armv7l|armv7|arm)\n"
+                    + "    armv7l|armv7|arm|armv8l)\n"
                     + "      curl -fsSL " + MOVIEBOX_ARM32_INSTALLER_URL + " | bash ;;\n"
                     + "    *)\n"
                     + "      echo \"This phone's chip ($(uname -m)) has no MovieBox-Tui build. 64-bit and 32-bit ARM are supported.\"; exit 1 ;;\n"
