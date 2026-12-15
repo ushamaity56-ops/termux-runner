@@ -16,11 +16,17 @@ so this folder permanently hosts the 32-bit build the app downloads.
 
 ## Build details
 
-- MovieBox-TUI **v0.1.30**, built from the exact upstream source
-  (mesamirh/MovieBox-Tui, tag v0.1.30) with zero code changes, compiled for
-  armv7-linux-androideabi instead of arm64.
+- MovieBox-TUI **v0.1.31**, built from the exact upstream source
+  (mesamirh/MovieBox-Tui, tag v0.1.31) with zero code changes, compiled for
+  armv7-linux-androideabi instead of arm64. (Upstream v0.1.31 added a Linux
+  armv7 build, but its Termux installer is still arm64-only, so this custom
+  32-bit Termux build is still needed.)
 - `MovieBox_Android_arm32.tar.gz` SHA-256:
-  `9c25f80dce4f7592ed9266bb0bd6913ecf932055d9799982095ba20df545f433`
+  `6083ea009586d939c5bca197fede78aca965d65bd5062cbb2717df9267cbd292`
+- Previous build (fallback): MovieBox-TUI v0.1.30 tarball SHA-256 was
+  `9c25f80dce4f7592ed9266bb0bd6913ecf932055d9799982095ba20df545f433`.
+  If v0.1.31 misbehaves on your phone, the v0.1.30 build can be restored
+  from git history (commit `a145c33` and earlier on this branch).
 
 ## Manual install (32-bit phone, inside Termux)
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # MovieBox-TUI installer for 32-bit ARM Termux (armv7 / armv7l).
 #
-# Unofficial community build of MovieBox-TUI v0.1.30, built from the exact
-# same upstream source (mesamirh/MovieBox-Tui, tag v0.1.30) with zero code
+# Unofficial community build of MovieBox-TUI v0.1.31, built from the exact
+# same upstream source (mesamirh/MovieBox-Tui, tag v0.1.31) with zero code
 # changes — only compiled for armv7-linux-androideabi instead of arm64.
 # The official installer only ships an arm64 Termux asset and rejects
 # 32-bit phones; this installer exists for those phones.
@@ -26,8 +26,8 @@ set -euo pipefail
 
 APP_NAME="MovieBox-Tui"
 BIN_NAME="moviebox-tui"
-VERSION="v0.1.30"
-EXPECTED_SHA256="9c25f80dce4f7592ed9266bb0bd6913ecf932055d9799982095ba20df545f433"
+VERSION="v0.1.31"
+EXPECTED_SHA256="6083ea009586d939c5bca197fede78aca965d65bd5062cbb2717df9267cbd292"
 PARTS_BASE_URL="https://raw.githubusercontent.com/ushamaity56-ops/termux-runner/improve-ui/moviebox-arm32"
 PART_COUNT=9
 TARBALL_URL="${MOVIEBOX_TARBALL_URL:-}"
