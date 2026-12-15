@@ -69,13 +69,45 @@ public class MainActivity extends Activity {
             "mkdir -p ~/.termux && grep -q 'allow-external-apps' ~/.termux/termux.properties 2>/dev/null "
                     + "|| echo 'allow-external-apps = true' >> ~/.termux/termux.properties; termux-reload-settings";
 
+    // 32-bit MovieBox-TUI distribution (unofficial build of v0.1.30, built from
+    // the exact same upstream source with zero code changes - only the CPU
+    // target differs). The official installer only ships an arm64 Termux asset
+    // and rejects 32-bit phones, so 32-bit phones use this installer instead.
+    // Hosted permanently in this repo (moviebox-arm32/ on the improve-ui
+    // branch) - no expiry. The tarball is stored base64-encoded because the
+    // GitHub connector cannot upload binaries; the installer decodes it and
+    // verifies the SHA-256 before installing. Tarball SHA-256:
+    // 9c25f80dce4f7592ed9266bb0bd6913ecf932055d9799982095ba20df545f433
+    private static final String MOVIEBOX_ARM32_INSTALLER_URL =
+            "https://raw.githubusercontent.com/ushamaity56-ops/termux-runner/improve-ui/moviebox-arm32/install-arm32.sh";
+
     private static final String MOVIEBOX_CMD =
             "export PATH=\"$HOME/.local/bin:$PREFIX/bin:$PATH\"\n"
                     + "if command -v moviebox-tui >/dev/null 2>&1; then\n"
                     + "  moviebox-tui\n"
                     + "else\n"
+                    // Preflight: a newer curl with an old openssl breaks with
+                    // "cannot locate symbol SSL_set_quic_tls_early_data_enabled"
+                    // and the installer never downloads. Repair packages first.
+                    // NOTE: plain upgrade HOLDS BACK openssl, so curl stays
+                    // broken even when upgrade succeeds - full-upgrade is
+                    // required, it pulls the held-back openssl update.
+                    + "  if ! curl --version >/dev/null 2>&1; then\n"
+                    + "    echo 'curl looks broken - repairing packages first (full-upgrade)...'\n"
+                    + "    apt update && apt full-upgrade -y || { dpkg --configure -a; apt update && apt full-upgrade -y; }\n"
+                    + "    curl --version >/dev/null 2>&1 || echo 'curl is still broken: in Termux run termux-change-repo, pick the official origin repo, then apt update && apt full-upgrade -y'\n"
+                    + "  fi\n"
                     + "  pkg update && pkg install -y curl tar termux-tools termux-am && \\\n"
-                    + "  curl -fsSL https://raw.githubusercontent.com/mesamirh/MovieBox-Tui/main/install.sh | bash && \\\n"
+                    // Pick the installer for this phone's chip: 64-bit phones
+                    // use the official installer, 32-bit phones use our arm32 build.
+                    + "  case \"$(uname -m)\" in\n"
+                    + "    aarch64|arm64)\n"
+                    + "      curl -fsSL https://raw.githubusercontent.com/mesamirh/MovieBox-Tui/main/install.sh | bash ;;\n"
+                    + "    armv7l|armv7|arm|armv8l)\n"
+                    + "      curl -fsSL " + MOVIEBOX_ARM32_INSTALLER_URL + " | bash ;;\n"
+                    + "    *)\n"
+                    + "      echo \"This phone's chip ($(uname -m)) has no MovieBox-Tui build. 64-bit and 32-bit ARM are supported.\"; exit 1 ;;\n"
+                    + "  esac && \\\n"
                     + "  termux-setup-storage;\n"
                     + "  command -v moviebox-tui >/dev/null 2>&1 && moviebox-tui || \"$HOME/.local/bin/moviebox-tui\"\n"
                     + "fi";
@@ -249,7 +281,9 @@ public class MainActivity extends Activity {
             workflowCard.setVisibility(View.VISIBLE);
             tvWorkflowTitle.setText(R.string.workflow_title_setup);
             tvWorkflowTitle.setTextColor(getColor(R.color.colorInfo));
-            tvWorkflowDesc.setText(R.string.workflow_desc_setup);
+            tvWorkflowDesc.setText(isXiaomi()
+                    ? R.string.workflow_desc_setup_miui
+                    : R.string.workflow_desc_setup);
             btnWorkflowAction.setText(R.string.workflow_action_setup);
             btnWorkflowAction.setOnClickListener(v -> copySetupAndOpenTermux());
             return;
@@ -629,8 +663,19 @@ public class MainActivity extends Activity {
         }
     }
 
+    // Redmi / POCO phones report manufacturer "Xiaomi". MIUI/HyperOS hides the
+    // "Display over other apps" permission under a different name, so these
+    // phones get Xiaomi-specific setup wording instead of the stock Android one.
+    private static boolean isXiaomi() {
+        return "Xiaomi".equalsIgnoreCase(Build.MANUFACTURER);
+    }
+
     private void showSetupDialog(String reason) {
-        String body = getString(R.string.setup_dialog_body, SETUP_CMD);
+        String body = getString(R.string.setup_dialog_body, SETUP_CMD)
+                + (isXiaomi()
+                        ? getString(R.string.setup_dialog_note_miui)
+                        : getString(R.string.setup_dialog_note_standard))
+                + getString(R.string.setup_dialog_fallback);
         String msg = reason != null
                 ? getString(R.string.setup_dialog_reason, reason, body)
                 : body;
