@@ -16,17 +16,23 @@ so this folder permanently hosts the 32-bit build the app downloads.
 
 ## Build details
 
-- MovieBox-TUI **v0.1.31**, built from the exact upstream source
-  (mesamirh/MovieBox-Tui, tag v0.1.31) with zero code changes, compiled for
-  armv7-linux-androideabi instead of arm64. (Upstream v0.1.31 added a Linux
-  armv7 build, but its Termux installer is still arm64-only, so this custom
-  32-bit Termux build is still needed.)
+- MovieBox-TUI **v0.1.30**, built from the exact upstream source
+  (mesamirh/MovieBox-Tui, tag v0.1.30) with zero code changes, compiled for
+  armv7-linux-androideabi instead of arm64. Verified working on a real
+  32-bit phone (Redmi A3 class, armv8l) on 2026-12-15.
 - `MovieBox_Android_arm32.tar.gz` SHA-256:
-  `6083ea009586d939c5bca197fede78aca965d65bd5062cbb2717df9267cbd292`
-- Previous build (fallback): MovieBox-TUI v0.1.30 tarball SHA-256 was
-  `9c25f80dce4f7592ed9266bb0bd6913ecf932055d9799982095ba20df545f433`.
-  If v0.1.31 misbehaves on your phone, the v0.1.30 build can be restored
-  from git history (commit `a145c33` and earlier on this branch).
+  `9c25f80dce4f7592ed9266bb0bd6913ecf932055d9799982095ba20df545f433`
+
+## ⚠️ v0.1.31 rolled back (2026-12-15)
+
+A v0.1.31 arm32 build (tarball SHA-256
+`6083ea009586d939c5bca197fede78aca965d65bd5062cbb2717df9267cbd292`) was
+published here briefly, but it **crashes on Termux**: the UI loads, then the
+process aborts with an `ndk-context` panic ("android context ... disabled
+backtrace"). v0.1.31 pulled in a dependency that expects a real Android app
+context (JavaVM/Activity), which Termux does not provide. This folder was
+rolled back to the working v0.1.30 build the same evening. Do not re-publish
+v0.1.31 until that dependency is patched out or made Termux-safe.
 
 ## Manual install (32-bit phone, inside Termux)
 
